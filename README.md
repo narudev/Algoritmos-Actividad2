@@ -35,8 +35,9 @@ python experimentos.py
 
 ## Resumen de resultados experimentales
 
-En la configuración probada (5 réplicas por instancia, con `bateria_max` calibrada a `95` en `N=10` y `N=25`, `110` en `N=15` y `120` en `N=20`):
+## Últimos resultados (5 réplicas por instancia)
 
-* **`geo_heuristic`** es el método más rápido en todos los tamaños (desde ~`0.007 s` en `N=10` hasta ~`0.048 s` en `N=25`), útil como aproximación inmediata o cota inicial.
-* **`metaheuristic`** y **`exact_bb`** logran soluciones factibles en `N=10` con hipervolúmenes altos (~`4.35M` y ~`4.28M`), y en `N=20` (`bateria_max=120`) `geo_heuristic` y `exact_bb` obtienen rutas factibles (`HV ~ 3.84M`, 3 recargas) con un tiempo medio de ~`0.55 s` en `exact_bb` al aprovechar la cota inicial.
-* En **`N=15`** y **`N=25`**, la combinación de polígonos *no-fly*, mayor densidad de destinos o batería más ajustada dificulta encontrar rutas libres de penalización dentro del presupuesto de búsqueda actual, reflejando el impacto conjunto de la geometría y la autonomía en la factibilidad.
+* **`bateria_max` calibrada:** `95` en `N=10` y `N=25`, `110` en `N=15`, y `120` en `N=20`.
+* **`geo_heuristic`:** el más rápido en todos los tamaños (`0.0063 s` a `0.0401 s`), logrando solución factible en `N=20` (`HV = 3841757.3`, 3 recargas) y sirviendo de cota inicial útil.
+* **`metaheuristic`:** obtiene el mayor hipervolumen en `N=10` (`4346787.2` en `1.0343 s`), aunque en `N=15`, `N=20` y `N=25` no alcanza rutas factibles dentro del presupuesto actual.
+* **`exact_bb`:** logra soluciones factibles en `N=10` (`HV = 4284298.4` en `1.3873 s`) y en `N=20` (`HV = 3841757.3` en solo `0.4217 s` gracias a la poda), mientras que en `N=15` y `N=25` las restricciones y el tamaño elevan el coste sin soluciones libres de penalización (`1e6`).
